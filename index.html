@@ -1166,7 +1166,7 @@
 
 
                 <!-- LATIHAN -->
-                <a href="https://personaresearchconsulting-alt.github.io/SPASIAL-3D-DAN-FIGURAL-2D/" class="card">
+                <a href="latihan.html" class="card">
 
                     <div>
 
@@ -1371,121 +1371,16 @@
          JAVASCRIPT
     ================================================== -->
     <script>
+        /* ==================================================
+           AUTENTIKASI PRC CLASS — SATU PASSWORD, SATU PERANGKAT
+           Password diperiksa melalui Google Apps Script MASTER.
+           Daftar password dikelola dari sheet AksesSiswa.
+        ================================================== */
 
-        /* --------------------------------------------------
-           PASSWORD MEMBER
-        -------------------------------------------------- */
-
-        const VALID_PASSWORDS = [
-            'PRC00',
-            'BAGAS11',
-            'ILHAM0801',
-            'CANDRA17',
-            'EGA12',
-            'AGUS25',
-            'YANDHETA1',
-            'DIKA2408',
-            'dika24',
-            'zihan2008',
-            'PRC10',
-            'rendy2005',
-            'FATHIR06',
-            'GALUH23',
-            'DOMI22',
-            'FITRA07122007',
-            'JUAN020708@',
-            'DIDIT010908',
-            'GALANGADR',
-            '0901',
-            '710211',
-
-            'IMAMARYARR',
-            '@HUDA02',
-            'JEPEH123',
-            'alfiannn',
-            '290608',
-            'ipan2007',
-            'FEBRY12',
-            'PRADUTA1405',
-            'PRC29',
-            'PRC30',
-            'PRC31',
-            'PRC32',
-            'PRC33',
-            'PRC34',
-            'PRC35',
-            'PRC36',
-            'PRC37',
-            'PRC38',
-            'PRC39',
-            'PRC40',
-            'PRC41',
-            'PRC42',
-            'PRC43',
-            'PRC44',
-            'PRC45',
-            'PRC46',
-            'PRC47',
-            'PRC48',
-            'PRC49',
-            'PRC50',
-            'PRC51',
-            'PRC52',
-            'PRC53',
-            'PRC54',
-            'PRC55',
-            'PRC56',
-            'PRC57',
-            'PRC58',
-            'PRC59',
-            'PRC60',
-            'PRC61',
-            'PRC62',
-            'PRC63',
-            'PRC64',
-            'PRC65',
-            'PRC66',
-            'PRC67',
-            'PRC68',
-            'PRC69',
-            'PRC70',
-            'PRC71',
-            'PRC72',
-            'PRC73',
-            'PRC74',
-            'PRC75',
-            'PRC76',
-            'PRC77',
-            'PRC78',
-            'PRC79',
-            'PRC80',
-            'PRC81',
-            'PRC82',
-            'PRC83',
-            'PRC84',
-            'PRC85',
-            'PRC86',
-            'PRC87',
-            'PRC88',
-            'PRC89',
-            'PRC90',
-            'PRC91',
-            'PRC92',
-            'PRC93',
-            'PRC94',
-            'PRC95',
-            'PRC96',
-            'PRC97',
-            'PRC98',
-            'PRC99',
-            'PRC100',
-            'PRC101'
-        ];
-
-
-        /* --------------------------------------------------
-           DOM
-        -------------------------------------------------- */
+        const PRC_AUTH_URL = 'https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec';
+        const PRC_DEVICE_KEY = 'prcClassDeviceId';
+        const PRC_TOKEN_KEY = 'prcClassSessionToken';
+        const PRC_AUTH_UNTIL_KEY = 'prcClassAuthUntil';
 
         const loginPage = document.getElementById('loginPage');
         const dashboard = document.getElementById('dashboard');
@@ -1494,151 +1389,194 @@
         const btnLogout = document.getElementById('btnLogout');
         const errorMessage = document.getElementById('errorMessage');
 
+        function getPrcDeviceId() {
+            let deviceId = localStorage.getItem(PRC_DEVICE_KEY);
+            if (!deviceId) {
+                deviceId = (window.crypto && crypto.randomUUID)
+                    ? crypto.randomUUID()
+                    : 'prc-' + Date.now() + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+                localStorage.setItem(PRC_DEVICE_KEY, deviceId);
+            }
+            return deviceId;
+        }
 
-        /* --------------------------------------------------
-           LOGIN
-        -------------------------------------------------- */
+        async function callPrcAuth(payload) {
+            const response = await fetch(PRC_AUTH_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload),
+                redirect: 'follow'
+            });
 
-        function handleLogin() {
+            const responseText = await response.text();
+            try {
+                return JSON.parse(responseText);
+            } catch (error) {
+                throw new Error('Respons server tidak terbaca. Periksa deployment Google Apps Script.');
+            }
+        }
 
-            const inputVal = passwordInput.value.trim();
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('active');
+        }
 
+        function clearError() {
             errorMessage.textContent = '';
             errorMessage.classList.remove('active');
+        }
+
+        function showDashboard() {
+            loginPage.style.display = 'none';
+            dashboard.style.display = 'flex';
+            passwordInput.value = '';
+            clearError();
+            window.scrollTo(0, 0);
+        }
+
+        function showLogin() {
+            dashboard.style.display = 'none';
+            loginPage.style.display = 'flex';
+            passwordInput.value = '';
+        }
+
+        async function validateSavedSession() {
+            const token = localStorage.getItem(PRC_TOKEN_KEY);
+            const deviceId = getPrcDeviceId();
+
+            if (!token) {
+                showLogin();
+                return false;
+            }
+
+            try {
+                const result = await callPrcAuth({
+                    mode: 'validatestudentsession',
+                    token: token,
+                    deviceId: deviceId
+                });
+
+                if (result && result.status === 'success' && result.valid === true) {
+                    showDashboard();
+                    return true;
+                }
+            } catch (error) {
+                showLogin();
+                showError('Tidak dapat memeriksa sesi ke server. Periksa koneksi internet lalu coba login kembali.');
+                return false;
+            }
+
+            localStorage.removeItem(PRC_TOKEN_KEY);
+            localStorage.removeItem(PRC_AUTH_UNTIL_KEY);
+            showLogin();
+            return false;
+        }
+
+        async function handleLogin() {
+            const inputVal = passwordInput.value.trim();
+            clearError();
 
             if (!inputVal) {
-
                 showError('Masukkan password terlebih dahulu.');
-
                 return;
             }
 
-            const isValid = VALID_PASSWORDS.some(
-                pass => pass.toLowerCase() === inputVal.toLowerCase()
-            );
+            btnLogin.disabled = true;
+            btnLogin.textContent = 'MEMERIKSA...';
 
-            if (isValid) {
+            try {
+                const result = await callPrcAuth({
+                    mode: 'studentlogin',
+                    password: inputVal,
+                    deviceId: getPrcDeviceId()
+                });
 
-                loginPage.style.display = 'none';
-                dashboard.style.display = 'flex';
-
-                passwordInput.value = '';
-
-                window.scrollTo(0, 0);
-
-            } else {
-
-                showError('Password tidak ditemukan.');
-
+                if (result && result.status === 'success' && result.token) {
+                    localStorage.setItem(PRC_TOKEN_KEY, result.token);
+                    // Penanda kompatibilitas halaman lama; penguncian sesi tetap
+                    // ditentukan server dan tidak memakai masa berlaku password.
+                    localStorage.setItem(PRC_AUTH_UNTIL_KEY, String(Date.now() + (8 * 60 * 60 * 1000)));
+                    showDashboard();
+                } else {
+                    showError((result && result.message) || 'Password tidak dapat digunakan.');
+                }
+            } catch (error) {
+                showError(error.message || 'Gagal menghubungi server autentikasi.');
+            } finally {
+                btnLogin.disabled = false;
+                btnLogin.textContent = 'Masuk Kelas';
             }
         }
 
+        async function handleLogout() {
+            const token = localStorage.getItem(PRC_TOKEN_KEY);
+            const deviceId = getPrcDeviceId();
 
-        /* --------------------------------------------------
-           LOGOUT
-        -------------------------------------------------- */
+            btnLogout.disabled = true;
+            btnLogout.textContent = 'KELUAR...';
 
-        function handleLogout() {
+            try {
+                if (token) {
+                    const result = await callPrcAuth({
+                        mode: 'studentlogout',
+                        token: token,
+                        deviceId: deviceId
+                    });
 
-            dashboard.style.display = 'none';
-            loginPage.style.display = 'flex';
+                    if (!result || result.status !== 'success') {
+                        throw new Error((result && result.message) || 'Sesi belum berhasil dibebaskan.');
+                    }
+                }
 
-            passwordInput.value = '';
-
-            errorMessage.textContent = '';
-            errorMessage.classList.remove('active');
-
-            setTimeout(() => {
-                passwordInput.focus();
-            }, 100);
-
+                localStorage.removeItem(PRC_TOKEN_KEY);
+                localStorage.removeItem(PRC_AUTH_UNTIL_KEY);
+                showLogin();
+                clearError();
+                setTimeout(() => passwordInput.focus(), 100);
+            } catch (error) {
+                showError(error.message || 'Logout gagal. Silakan coba kembali.');
+            } finally {
+                btnLogout.disabled = false;
+                btnLogout.textContent = 'KELUAR';
+            }
         }
-
-
-        /* --------------------------------------------------
-           ERROR
-        -------------------------------------------------- */
-
-        function showError(msg) {
-
-            errorMessage.textContent = msg;
-            errorMessage.classList.add('active');
-
-        }
-
-
-        /* --------------------------------------------------
-           EVENTS
-        -------------------------------------------------- */
 
         btnLogin.addEventListener('click', handleLogin);
-
         btnLogout.addEventListener('click', handleLogout);
 
         passwordInput.addEventListener('keydown', function(event) {
-
             if (event.key === 'Enter') {
-
                 event.preventDefault();
-
                 handleLogin();
-
             }
-
         });
 
+        // Periksa sesi setiap kali halaman index dibuka atau dimuat ulang.
+        validateSavedSession();
 
         /* --------------------------------------------------
-           BASIC PROTECTION
+           BASIC PROTECTION — DIPERTAHANKAN
         -------------------------------------------------- */
-
         document.addEventListener('contextmenu', function(e) {
-
             e.preventDefault();
-
         });
-
 
         document.addEventListener('keydown', function(e) {
-
-            /* F12 */
             if (e.key === 'F12') {
-
                 e.preventDefault();
-
                 return;
-
             }
 
-
-            /* Ctrl + Shift + I/J/C */
-            if (
-                e.ctrlKey &&
-                e.shiftKey &&
-                ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)
-            ) {
-
+            if (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) {
                 e.preventDefault();
-
                 return;
-
             }
 
-
-            /* Ctrl + U */
-            if (
-                e.ctrlKey &&
-                ['u', 'U'].includes(e.key)
-            ) {
-
+            if (e.ctrlKey && ['u', 'U'].includes(e.key)) {
                 e.preventDefault();
-
                 return;
-
             }
-
         });
-
     </script>
 
 </body>
