@@ -68,6 +68,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
         .brand-group { display: flex; flex-direction: column; }
@@ -87,6 +88,36 @@
             letter-spacing: 1.2px;
             text-transform: uppercase;
             margin-top: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-terminal-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: #0d1527;
+            color: var(--accent-gold-light);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-terminal-nav:hover {
+            background-color: var(--accent-gold);
+            color: #0d1527;
+            border-color: var(--accent-gold);
         }
 
         .btn-back {
@@ -253,6 +284,117 @@
             background-color: #e2e8f0;
         }
 
+        /* TERMINAL SOAL BANNER */
+        .terminal-banner {
+            background: linear-gradient(135deg, #0d1527 0%, #17233d 100%);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: var(--radius-lg);
+            padding: 26px 28px;
+            margin-bottom: 18px;
+            color: var(--text-on-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .terminal-banner-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .terminal-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-gold-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .terminal-heading {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+        }
+
+        .terminal-quote {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.65;
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 14px;
+            max-width: 780px;
+        }
+
+        .terminal-footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .terminal-update-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-gold-light);
+            background-color: rgba(197, 160, 89, 0.12);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 5px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .terminal-status-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .terminal-sync-text {
+            font-size: 11px;
+            color: var(--text-on-dark-muted);
+        }
+
+        .btn-sync {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-sync:hover {
+            background-color: var(--accent-gold);
+            color: #0d1527;
+            border-color: var(--accent-gold);
+        }
+
+        .terminal-empty-box {
+            grid-column: 1 / -1;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
         .card-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -386,6 +528,115 @@
             border-color: rgba(16, 185, 129, 0.3);
         }
 
+        /* CAT MODAL */
+        .cat-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(10, 17, 30, 0.72);
+            z-index: 300;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cat-modal-backdrop.open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-modal {
+            width: 100%;
+            max-width: 720px;
+            background-color: #ffffff;
+            border-radius: var(--radius-lg);
+            border: 1px solid #cbd5e1;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+        }
+
+        .cat-modal-header {
+            background-color: var(--bg-card);
+            color: #ffffff;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cat-timer {
+            background-color: rgba(197, 160, 89, 0.16);
+            color: var(--accent-gold-light);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .cat-modal-body {
+            padding: 24px;
+        }
+
+        .cat-question {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .cat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .cat-option-btn {
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cat-option-btn.selected {
+            background-color: #0d1527;
+            color: var(--accent-gold-light);
+            border-color: #0d1527;
+        }
+
+        .cat-modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cat-btn.primary {
+            background-color: #0d1527;
+            color: #ffffff;
+            border-color: #0d1527;
+        }
+
         footer {
             background-color: #ffffff;
             border-top: 1px solid #e2e8f0;
@@ -421,13 +672,18 @@
                 <span class="brand-subtitle">Selection System</span>
             </div>
 
-            <a href="index.html" class="btn-back">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                <span>Kembali</span>
-            </a>
+            <div class="nav-actions">
+                <button type="button" class="btn-terminal-nav" onclick="jumpToTerminalSoal()">
+                    <span>TERMINAL SOAL</span>
+                </button>
+                <a href="index.html" class="btn-back">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Kembali</span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -452,12 +708,44 @@
 
             <div class="filter-group">
                 <button class="filter-btn active" onclick="setCategory('all', this)">Semua</button>
+                <button class="filter-btn" onclick="setCategory('terminal', this)">Terminal Soal</button>
                 <button class="filter-btn" onclick="setCategory('tryout', this)">Tryout</button>
                 <button class="filter-btn" onclick="setCategory('kecerdasan', this)">Kecerdasan Akademik</button>
                 <button class="filter-btn" onclick="setCategory('tkp', this)">Kepribadian</button>
                 <button class="filter-btn" onclick="setCategory('kecermatan', this)">Kecermatan</button>
             </div>
         </div>
+
+        <!-- 0. TERMINAL SOAL -->
+        <section class="section-group" data-category="terminal" id="terminal-soal">
+            <h2 class="section-title">Terminal Soal</h2>
+
+            <div class="terminal-banner">
+                <div class="terminal-banner-top">
+                    <div>
+                        <div class="terminal-eyebrow">Computer Based Test Practice Center</div>
+                        <div class="terminal-heading">TERMINAL SOAL</div>
+                    </div>
+                    <a href="https://personaresearchconsulting-alt.github.io/TERMINAL/" target="_blank" rel="noopener noreferrer" class="btn-terminal-nav">
+                        <span>Buka Terminal</span>
+                    </a>
+                </div>
+
+                <p class="terminal-quote">
+                    "Terminal Soal merupakan fasilitas latihan berbasis komputer yang menyediakan berbagai latihan soal untuk persiapan seleksi. Konten soal dalam Terminal Soal diperbarui secara berkala, sehingga soal yang tersedia dapat berganti sesuai dengan pembaruan dari administrator."
+                </p>
+
+                <div class="terminal-footer-bar">
+                    <span class="terminal-update-badge">PEMBARUAN KONTEN SECARA BERKALA</span>
+                    <div class="terminal-status-group">
+                        <span class="terminal-sync-text" id="terminalSyncStatus">Menghubungkan...</span>
+                        <button type="button" class="btn-sync" onclick="loadTerminalSoal(true)">Sinkronkan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-grid" id="terminalSoalGrid"></div>
+        </section>
 
         <!-- 1. SIMULASI TRYOUT -->
         <section class="section-group" data-category="tryout">
@@ -686,6 +974,20 @@
         </section>
     </main>
 
+    <!-- MODAL RUNNER CAT TERMINAL SOAL -->
+    <div class="cat-modal-backdrop" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+        <div class="cat-modal">
+            <div class="cat-modal-header">
+                <div>
+                    <div style="font-size:10px;color:#e6c88b;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Terminal Soal — CAT Runner</div>
+                    <div id="catModalTitle" style="font-size:16px;font-weight:800;">Latihan CAT</div>
+                </div>
+                <div class="cat-timer" id="catTimer">00:00</div>
+            </div>
+            <div class="cat-modal-body" id="catModalBody"></div>
+        </div>
+    </div>
+
     <footer>
         &copy; Persona Research &amp; Consulting. All rights reserved.
     </footer>
@@ -707,7 +1009,26 @@
             logika_gambar1: "https://personaresearchconsulting-alt.github.io/LOGIKA-GAMBAR/"
         };
 
+        // Konfigurasi alamat tujuan Terminal Soal
+        const TERMINAL_SOAL_CONFIG = {
+            portalUrl: "https://personaresearchconsulting-alt.github.io/TERMINAL/",
+            baseUrls: [
+                "https://personaresearchconsulting-alt.github.io/TERMINAL/",
+                "./TERMINAL-SOAL/"
+            ],
+            manifestFile: "manifest.json"
+        };
+
         let currentCategory = 'all';
+        let activeBaseUrl = TERMINAL_SOAL_CONFIG.baseUrls[0];
+        let catSession = {
+            pkg: null,
+            questions: [],
+            index: 0,
+            answers: {},
+            remainingSec: 0,
+            intervalId: null
+        };
 
         document.addEventListener('DOMContentLoaded', function() {
             for (const key in links) {
@@ -717,7 +1038,254 @@
                     checkCompleted(key);
                 }
             }
+            loadTerminalSoal(false);
         });
+
+        function jumpToTerminalSoal() {
+            const terminalBtn = document.querySelector('.filter-btn[onclick*="terminal"]');
+            if (terminalBtn) {
+                setCategory('terminal', terminalBtn);
+            }
+            const section = document.getElementById('terminal-soal');
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        async function fetchFirstAvailableJson(relativePath) {
+            const cacheBust = `t=${Date.now()}`;
+            const candidates = [
+                activeBaseUrl,
+                ...TERMINAL_SOAL_CONFIG.baseUrls.filter(u => u !== activeBaseUrl)
+            ];
+
+            for (const base of candidates) {
+                const cleanBase = base.endsWith('/') ? base : `${base}/`;
+                const url = `${cleanBase}${relativePath}${relativePath.includes('?') ? '&' : '?'}${cacheBust}`;
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (res.ok) {
+                        activeBaseUrl = cleanBase;
+                        return await res.json();
+                    }
+                } catch (_) {
+                    // Coba sumber berikutnya
+                }
+            }
+            throw new Error('Tidak dapat memuat sumber soal.');
+        }
+
+        async function loadTerminalSoal(isManualSync) {
+            const grid = document.getElementById('terminalSoalGrid');
+            const statusEl = document.getElementById('terminalSyncStatus');
+            if (!grid || !statusEl) return;
+
+            statusEl.textContent = isManualSync ? 'Menyinkronkan ulang...' : 'Memuat daftar paket...';
+
+            try {
+                const manifest = await fetchFirstAvailableJson(TERMINAL_SOAL_CONFIG.manifestFile);
+                const packages = Array.isArray(manifest.packages) ? manifest.packages : [];
+
+                if (packages.length === 0) {
+                    grid.innerHTML = `<div class="terminal-empty-box">Belum ada paket soal aktif di <strong>TERMINAL-SOAL/manifest.json</strong>.</div>`;
+                    statusEl.textContent = 'Terhubung • 0 paket aktif';
+                    return;
+                }
+
+                renderTerminalCards(packages);
+                const updatedText = manifest.updated_at ? `Update: ${escapeHtml(String(manifest.updated_at))}` : 'Tersinkron';
+                statusEl.textContent = `${updatedText} • ${packages.length} paket aktif`;
+            } catch (_) {
+                grid.innerHTML = `
+                    <div class="terminal-empty-box">
+                        Daftar paket dari tujuan Terminal belum dapat dimuat otomatis. Anda dapat membuka langsung lewat tombol <strong>Buka Terminal</strong> atau klik <strong>Sinkronkan</strong>.
+                    </div>
+                `;
+                statusEl.textContent = 'Menunggu file (TERMINAL-SOAL/manifest.json)';
+            }
+        }
+
+        function renderTerminalCards(packages) {
+            const grid = document.getElementById('terminalSoalGrid');
+            grid.innerHTML = '';
+
+            packages.forEach((pkg, idx) => {
+                const id = `ts_${pkg.id || idx}`;
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.id = `btn-${id}`;
+                card.dataset.terminalCard = 'true';
+
+                const title = escapeHtml(pkg.title || 'Paket Latihan CAT');
+                const desc = escapeHtml(pkg.desc || 'Latihan soal dinamis terhubung otomatis.');
+                const tag = escapeHtml(pkg.tag || 'CAT Dinamis');
+                const duration = Number(pkg.duration_minutes) > 0 ? `${Number(pkg.duration_minutes)} Min` : 'CAT';
+
+                card.innerHTML = `
+                    <div class="card-top">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            </div>
+                            <span class="card-tag">${tag}</span>
+                        </div>
+                        <div class="card-title">${title}</div>
+                        <div class="card-desc">${desc}</div>
+                        <div class="card-meta"><span>⏱ ${duration}</span> • <span>📝 Dinamis</span></div>
+                    </div>
+                    <button type="button" class="card-btn" id="btn-text-${id}">Mulai CAT</button>
+                `;
+
+                const btn = card.querySelector('.card-btn');
+                btn.addEventListener('click', () => openTerminalCat(pkg, id));
+                grid.appendChild(card);
+                checkCompleted(id);
+            });
+        }
+
+        async function openTerminalCat(pkg, completionId) {
+            if (!pkg || !pkg.file) return;
+
+            const modal = document.getElementById('catModal');
+            const titleEl = document.getElementById('catModalTitle');
+            const bodyEl = document.getElementById('catModalBody');
+
+            titleEl.textContent = pkg.title || 'Latihan CAT';
+            bodyEl.innerHTML = `<p style="font-size:13px;color:#475569;">Mengambil butir soal terbaru...</p>`;
+            modal.classList.add('open');
+
+            try {
+                const rawData = await fetchFirstAvailableJson(pkg.file);
+                const questions = Array.isArray(rawData) ? rawData : (rawData.questions || []);
+                if (!questions.length) {
+                    bodyEl.innerHTML = `
+                        <p style="font-size:13px;color:#475569;margin-bottom:14px;">File soal kosong.</p>
+                        <button type="button" class="cat-btn" onclick="closeTerminalCat()">Tutup</button>
+                    `;
+                    return;
+                }
+
+                clearInterval(catSession.intervalId);
+                catSession = {
+                    pkg,
+                    completionId,
+                    questions,
+                    index: 0,
+                    answers: {},
+                    remainingSec: Math.max(60, (Number(pkg.duration_minutes) || 15) * 60),
+                    intervalId: setInterval(tickCatTimer, 1000)
+                };
+
+                renderCatQuestion();
+            } catch (_) {
+                bodyEl.innerHTML = `
+                    <p style="font-size:13px;color:#475569;margin-bottom:14px;">Gagal memuat file soal <code>${escapeHtml(pkg.file)}</code>.</p>
+                    <button type="button" class="cat-btn" onclick="closeTerminalCat()">Tutup</button>
+                `;
+            }
+        }
+
+        function tickCatTimer() {
+            catSession.remainingSec -= 1;
+            updateCatTimerLabel();
+            if (catSession.remainingSec <= 0) {
+                submitTerminalCat();
+            }
+        }
+
+        function updateCatTimerLabel() {
+            const sec = Math.max(0, catSession.remainingSec);
+            const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+            const ss = String(sec % 60).padStart(2, '0');
+            const el = document.getElementById('catTimer');
+            if (el) el.textContent = `${mm}:${ss}`;
+        }
+
+        function renderCatQuestion() {
+            updateCatTimerLabel();
+            const { questions, index, answers } = catSession;
+            const q = questions[index];
+            const bodyEl = document.getElementById('catModalBody');
+            const options = Array.isArray(q.options) ? q.options : [];
+
+            const optionsHtml = options.map((opt, optIdx) => {
+                const selected = answers[index] === optIdx ? 'selected' : '';
+                return `<button type="button" class="cat-option-btn ${selected}" onclick="selectCatAnswer(${index}, ${optIdx})">${String.fromCharCode(65 + optIdx)}. ${escapeHtml(String(opt))}</button>`;
+            }).join('');
+
+            bodyEl.innerHTML = `
+                <div style="font-size:12px;color:#64748b;margin-bottom:8px;">Soal ${index + 1} dari ${questions.length}</div>
+                <div class="cat-question">${escapeHtml(String(q.question || ''))}</div>
+                <div class="cat-options">${optionsHtml}</div>
+                <div class="cat-modal-footer">
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" class="cat-btn" ${index === 0 ? 'disabled' : ''} onclick="navCatQuestion(-1)">Sebelumnya</button>
+                        <button type="button" class="cat-btn" ${index === questions.length - 1 ? 'disabled' : ''} onclick="navCatQuestion(1)">Berikutnya</button>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" class="cat-btn" onclick="closeTerminalCat()">Keluar</button>
+                        <button type="button" class="cat-btn primary" onclick="submitTerminalCat()">Selesai &amp; Nilai</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectCatAnswer(qIdx, optIdx) {
+            catSession.answers[qIdx] = optIdx;
+            renderCatQuestion();
+        }
+
+        function navCatQuestion(delta) {
+            const nextIdx = catSession.index + delta;
+            if (nextIdx >= 0 && nextIdx < catSession.questions.length) {
+                catSession.index = nextIdx;
+                renderCatQuestion();
+            }
+        }
+
+        function submitTerminalCat() {
+            clearInterval(catSession.intervalId);
+            const { questions, answers, completionId } = catSession;
+            let correct = 0;
+            let gradable = 0;
+
+            questions.forEach((q, idx) => {
+                if (typeof q.answer === 'number') {
+                    gradable += 1;
+                    if (answers[idx] === q.answer) correct += 1;
+                }
+            });
+
+            if (completionId) {
+                markAsCompleted(completionId);
+            }
+
+            const bodyEl = document.getElementById('catModalBody');
+            const scoreSummary = gradable > 0
+                ? `Jawaban benar: <strong>${correct} / ${gradable}</strong> (${Math.round((correct / gradable) * 100)}%)`
+                : `Respons tersimpan untuk <strong>${Object.keys(answers).length} / ${questions.length}</strong> soal.`;
+
+            bodyEl.innerHTML = `
+                <div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:8px;">Latihan CAT Selesai</div>
+                <p style="font-size:13px;color:#475569;margin-bottom:18px;">${scoreSummary}</p>
+                <button type="button" class="cat-btn primary" onclick="closeTerminalCat()">Tutup</button>
+            `;
+        }
+
+        function closeTerminalCat() {
+            clearInterval(catSession.intervalId);
+            const modal = document.getElementById('catModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         function markAsCompleted(id) {
             localStorage.setItem(`completed_${id}`, 'true');
