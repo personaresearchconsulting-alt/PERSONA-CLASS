@@ -1009,6 +1009,58 @@
             logika_gambar1: "https://personaresearchconsulting-alt.github.io/LOGIKA-GAMBAR/"
         };
 
+        // Meneruskan token sesi dari Persona Class ke seluruh halaman tujuan.
+        // Token dibaca dari hash (#prcToken=...) atau query (?prcToken=...).
+        function getPrcTokenFromCurrentUrl() {
+            const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+            const queryParams = new URLSearchParams(window.location.search);
+
+            return (
+                hashParams.get('prcToken') ||
+                hashParams.get('sessionToken') ||
+                queryParams.get('prcToken') ||
+                queryParams.get('sessionToken') ||
+                ''
+            );
+        }
+
+        function appendPrcTokenToUrl(originalUrl, token) {
+            if (!originalUrl || originalUrl === '#' || !token) return originalUrl;
+
+            try {
+                const targetUrl = new URL(originalUrl, window.location.href);
+                const hashParams = new URLSearchParams(targetUrl.hash.replace(/^#/, ''));
+                hashParams.set('prcToken', token);
+                targetUrl.hash = hashParams.toString();
+                return targetUrl.toString();
+            } catch (error) {
+                console.error('Gagal meneruskan token sesi PRC:', error);
+                return originalUrl;
+            }
+        }
+
+        // Menggunakan capture phase agar href sudah membawa token sebelum navigasi.
+        // Berlaku untuk kartu modul, tombol Buka Terminal, dan tautan Kembali.
+        document.addEventListener('click', function(event) {
+            const clickedElement = event.target;
+            if (!(clickedElement instanceof Element)) return;
+
+            const link = clickedElement.closest('a[href]');
+            if (!link) return;
+
+            const token = getPrcTokenFromCurrentUrl();
+            if (!token) {
+                console.warn('Token sesi PRC tidak ditemukan pada URL halaman POLRI.');
+                return;
+            }
+
+            const originalUrl = link.dataset.prcOriginalHref || link.getAttribute('href');
+            if (!originalUrl || originalUrl === '#') return;
+
+            link.dataset.prcOriginalHref = originalUrl;
+            link.href = appendPrcTokenToUrl(originalUrl, token);
+        }, true);
+
         // Konfigurasi alamat tujuan Terminal Soal
         const TERMINAL_SOAL_CONFIG = {
             portalUrl: "https://personaresearchconsulting-alt.github.io/TERMINAL/",
