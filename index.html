@@ -1065,6 +1065,48 @@
             return deviceId;
         }
 
+        function detectPrcDeviceAndBrowser() {
+            const ua = navigator.userAgent || '';
+            let device = /iPhone/i.test(ua) ? 'iPhone' :
+                /iPad/i.test(ua) ? 'iPad' :
+                /Android/i.test(ua) ? 'Android' :
+                /Windows/i.test(ua) ? 'Windows PC' :
+                /Macintosh|Mac OS X/i.test(ua) ? 'Mac' :
+                /Linux/i.test(ua) ? 'Linux' : 'Perangkat lain';
+            let browser = /Edg\//i.test(ua) ? 'Microsoft Edge' :
+                /OPR\//i.test(ua) ? 'Opera' :
+                /Chrome\//i.test(ua) ? 'Google Chrome' :
+                /Firefox\//i.test(ua) ? 'Mozilla Firefox' :
+                /Safari\//i.test(ua) ? 'Safari' : 'Browser lain';
+            return { device, browser };
+        }
+
+        async function getPrcAccessMeta() {
+            const detected = detectPrcDeviceAndBrowser();
+            const meta = {
+                device: detected.device,
+                browser: detected.browser,
+                userAgent: (navigator.userAgent || '').slice(0, 300),
+                ip: '', city: '', region: '', country: ''
+            };
+            try {
+                // Lokasi hanya perkiraan berdasarkan IP; tidak meminta akses GPS.
+                const response = await fetch('https://ipwho.is/', { method: 'GET', cache: 'no-store' });
+                if (response.ok) {
+                    const location = await response.json();
+                    if (location && location.success !== false) {
+                        meta.ip = location.ip || '';
+                        meta.city = location.city || '';
+                        meta.region = location.region || '';
+                        meta.country = location.country || '';
+                    }
+                }
+            } catch (error) {
+                // Login tetap berjalan meskipun layanan lokasi IP tidak tersedia.
+            }
+            return meta;
+        }
+
         async function callPrcAuth(payload) {
             const response = await fetch(PRC_AUTH_URL, {
                 method: 'POST',
@@ -1237,10 +1279,12 @@
             btnLogin.textContent = 'MEMERIKSA...';
 
             try {
+                const accessMeta = await getPrcAccessMeta();
                 const result = await callPrcAuth({
                     mode: 'studentlogin',
                     password: inputVal,
-                    deviceId: getPrcDeviceId()
+                    deviceId: getPrcDeviceId(),
+                    accessMeta: accessMeta
                 });
 
                 if (result && result.status === 'success' && result.token) {
